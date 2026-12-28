@@ -1,0 +1,23 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Clone') {
+            steps {
+                git branch: 'master', url: 'https://github.com/mrlinux12a/SSS2026.git'
+            }
+        }
+
+        stage('Build BE') {
+            steps {
+                sh 'docker build -t bankingapp-backend:jenkins esercitazione6/SomeBankingApp-main/backend'
+            }
+        }
+
+        stage('Build FE') {
+            steps {
+                sh 'docker build -t bankingapp-frontend:jenkins esercitazione6/SomeBankingApp-main/frontend'
+            }
+        }
+    }
+}

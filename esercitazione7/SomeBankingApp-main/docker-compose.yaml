@@ -1,0 +1,15 @@
+services:
+  backend:
+    image: bankingapp-backend:1.0
+
+  frontend:
+    image: bankingapp-frontend:1.0
+
+  reverse-proxy:
+    image: bankingapp-proxy:1.0
+    # solo il proxy e' raggiungibile da fuori
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+      - frontend
